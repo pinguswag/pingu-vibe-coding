@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 // 4대 운동 강의 데이터 타입 정의
 interface Exercise {
   id: string;
@@ -27,7 +25,7 @@ const exercises: Exercise[] = [
       "발뒤꿈치로 지면을 밀어 올리기"
     ],
     difficulty: "초급",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-slate-700 via-indigo-700 to-slate-800",
     icon: "🏋️"
   },
   {
@@ -43,7 +41,7 @@ const exercises: Exercise[] = [
       "팔꿈치가 완전히 펴질 때까지 올리기"
     ],
     difficulty: "중급",
-    color: "from-purple-500 to-pink-500",
+    color: "from-violet-600 via-purple-700 to-violet-800",
     icon: "💪"
   },
   {
@@ -59,7 +57,7 @@ const exercises: Exercise[] = [
       "가슴에 살짝 터치 후 강하게 밀어올리기"
     ],
     difficulty: "중급",
-    color: "from-red-500 to-orange-500",
+    color: "from-rose-600 via-red-700 to-rose-800",
     icon: "🔥"
   },
   {
@@ -75,29 +73,35 @@ const exercises: Exercise[] = [
       "발뒤꿈치로 지면을 밀며 일어서기"
     ],
     difficulty: "고급",
-    color: "from-green-500 to-emerald-500",
+    color: "from-teal-600 via-emerald-700 to-teal-800",
     icon: "⚡"
   }
 ];
 
-// 난이도별 색상 매핑
+// 난이도별 색상 매핑 (전문적인 색상)
 const difficultyColors = {
-  초급: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  중급: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-  고급: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+  초급: "bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800",
+  중급: "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800",
+  고급: "bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200 dark:border-rose-800"
 };
 
 // 운동 카드 컴포넌트
-function ExerciseCard({ exercise }: { exercise: Exercise }) {
+function ExerciseCard({ exercise, index }: { exercise: Exercise; index: number }) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-lg hover:shadow-2xl transition-all duration-300 border border-zinc-200 dark:border-zinc-800">
+    <div 
+      className="group relative overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-lg hover:shadow-2xl transition-all duration-500 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 animate-fade-in-up"
+      style={{ animationDelay: `${index * 0.15}s`, opacity: 0 }}
+    >
       {/* 그라데이션 헤더 */}
-      <div className={`h-32 bg-gradient-to-br ${exercise.color} relative overflow-hidden`}>
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
+      <div className={`h-32 bg-gradient-to-br ${exercise.color} animate-gradient relative overflow-hidden`}>
+        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-6 right-6">
           <div className="flex items-center justify-between">
-            <span className="text-5xl">{exercise.icon}</span>
-            <span className={`px-3 py-1 rounded-full text-sm font-semibold ${difficultyColors[exercise.difficulty]}`}>
+            <span className="text-5xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+              {exercise.icon}
+            </span>
+            <span className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm ${difficultyColors[exercise.difficulty]}`}>
               {exercise.difficulty}
             </span>
           </div>
@@ -106,7 +110,7 @@ function ExerciseCard({ exercise }: { exercise: Exercise }) {
 
       {/* 카드 내용 */}
       <div className="p-6">
-        <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">
+        <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-colors duration-300">
           {exercise.name}
         </h3>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4 font-medium">
@@ -123,10 +127,14 @@ function ExerciseCard({ exercise }: { exercise: Exercise }) {
             핵심 포인트
           </h4>
           <ul className="space-y-2">
-            {exercise.keyPoints.map((point, index) => (
-              <li key={index} className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-600 flex items-center justify-center text-xs font-bold text-zinc-700 dark:text-zinc-300 mt-0.5">
-                  {index + 1}
+            {exercise.keyPoints.map((point, pointIndex) => (
+              <li 
+                key={pointIndex} 
+                className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors duration-300"
+                style={{ transitionDelay: `${pointIndex * 0.05}s` }}
+              >
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-600 flex items-center justify-center text-xs font-bold text-zinc-700 dark:text-zinc-300 mt-0.5 group-hover:scale-110 transition-transform duration-300">
+                  {pointIndex + 1}
                 </span>
                 <span className="flex-1 leading-relaxed">{point}</span>
               </li>
@@ -135,8 +143,9 @@ function ExerciseCard({ exercise }: { exercise: Exercise }) {
         </div>
 
         {/* 버튼 */}
-        <button className={`mt-6 w-full py-3 rounded-xl bg-gradient-to-r ${exercise.color} text-white font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200`}>
-          강의 보기
+        <button className={`mt-6 w-full py-3 rounded-xl bg-gradient-to-r ${exercise.color} text-white font-semibold hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 relative overflow-hidden group/btn`}>
+          <span className="relative z-10">강의 보기</span>
+          <span className="absolute inset-0 bg-white/20 transform scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 origin-left"></span>
         </button>
       </div>
     </div>
@@ -145,22 +154,31 @@ function ExerciseCard({ exercise }: { exercise: Exercise }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-zinc-50 dark:from-black dark:via-zinc-950 dark:to-black">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-zinc-50 to-slate-50 dark:from-zinc-950 dark:via-black dark:to-zinc-950">
       {/* 헤더 섹션 */}
-      <header className="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 dark:text-zinc-50 mb-4">
+      <header className="relative overflow-hidden border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md">
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-100/50 via-transparent to-indigo-100/50 dark:from-zinc-800/30 dark:via-transparent dark:to-indigo-900/20"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="text-center animate-fade-in">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 dark:from-zinc-50 dark:via-zinc-100 dark:to-zinc-50 bg-clip-text text-transparent mb-4 animate-slide-in-left">
               핑구스웩의 4대 운동
             </h1>
-            <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.2s", opacity: 0 }}>
               올바른 자세와 기술로 근력과 체형을 개선하세요
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
-              <span className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800">스쿼트</span>
-              <span className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800">OHP</span>
-              <span className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800">벤치프레스</span>
-              <span className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800">데드리프트</span>
+            <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm animate-fade-in-up" style={{ animationDelay: "0.4s", opacity: 0 }}>
+              <span className="px-3 py-1.5 rounded-full bg-gradient-to-r from-slate-100 to-zinc-100 dark:from-zinc-800 dark:to-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium hover:scale-105 transition-transform duration-200">
+                스쿼트
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-gradient-to-r from-violet-100 to-purple-100 dark:from-violet-900/30 dark:to-purple-900/30 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 font-medium hover:scale-105 transition-transform duration-200">
+                OHP
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-100 to-red-100 dark:from-rose-900/30 dark:to-red-900/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-medium hover:scale-105 transition-transform duration-200">
+                벤치프레스
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-gradient-to-r from-teal-100 to-emerald-100 dark:from-teal-900/30 dark:to-emerald-900/30 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 font-medium hover:scale-105 transition-transform duration-200">
+                데드리프트
+              </span>
             </div>
           </div>
         </div>
@@ -170,14 +188,14 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* 운동 카드 그리드 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {exercises.map((exercise) => (
-            <ExerciseCard key={exercise.id} exercise={exercise} />
+          {exercises.map((exercise, index) => (
+            <ExerciseCard key={exercise.id} exercise={exercise} index={index} />
           ))}
         </div>
 
         {/* 하단 정보 섹션 */}
-        <div className="mt-16 text-center">
-          <div className="inline-block p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-lg">
+        <div className="mt-16 text-center animate-fade-in-up" style={{ animationDelay: "0.8s", opacity: 0 }}>
+          <div className="inline-block p-8 rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/50 dark:border-zinc-800/50 shadow-xl backdrop-blur-sm hover:shadow-2xl transition-all duration-300 hover:scale-[1.02]">
             <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-2">
               체계적인 운동 프로그램
             </h2>
@@ -189,7 +207,7 @@ export default function Home() {
       </main>
 
       {/* 푸터 */}
-      <footer className="mt-20 border-t border-zinc-200 dark:border-zinc-800 py-8">
+      <footer className="mt-20 border-t border-zinc-200/50 dark:border-zinc-800/50 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
           <p>© 2024 핑구스웩. 모든 권리 보유.</p>
         </div>
